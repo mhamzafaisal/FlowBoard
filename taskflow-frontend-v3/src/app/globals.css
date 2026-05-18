@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ───────────────────────────────────────────────────────────
+   Slate & Citron — design tokens
+   Light is the default. `next-themes` (attribute="data-theme")
+   sets `data-theme="dark"` on <html> to flip the dark palette.
+   The Tailwind config maps `bg-canvas`, `bg-surface`, `text-ink`,
+   `border-line`, `bg-primary`, `bg-accent`, etc. to these vars,
+   so utility classes pick up theme changes automatically.
+   ─────────────────────────────────────────────────────────── */
+:root {
+  --bg:           #F7F7F5;
+  --surface:      #FFFFFF;
+  --surface-2:    #FBFBF9;
+  --border:       #E6E6E1;
+  --border-strong:#D4D4CF;
+  --text:         #1A1C1B;
+  --text-muted:   #6A6C6A;
+  --text-subtle:  #9A9C99;
+  --primary:      #5B6CFF;
+  --primary-rgb:  91 108 255;
+  --primary-fg:   #FFFFFF;
+  --accent:       #C9D83A;
+  --accent-rgb:   201 216 58;
+
+  /* label colors — bg / fg pairs */
+  --label-red:    #E8B6B0; --label-red-fg:    #7A2A23;
+  --label-amber:  #ECC99A; --label-amber-fg:  #7A4A14;
+  --label-green:  #B8D4B0; --label-green-fg:  #2E5226;
+  --label-blue:   #B5C6E8; --label-blue-fg:   #243F73;
+  --label-violet: #CABBE2; --label-violet-fg: #46306B;
+
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'DM Mono', monospace;
+}
+:root[data-theme="dark"] {
+  --bg:           #0E1011;
+  --surface:      #16191A;
+  --surface-2:    #1D2122;
+  --border:       #2A2E2F;
+  --border-strong:#3A3E3F;
+  --text:         #E8E8E6;
+  --text-muted:   #8B8D8B;
+  --text-subtle:  #5A5C5A;
+  --primary:      #7C89FF;
+  --primary-rgb:  124 137 255;
+  --primary-fg:   #0E1011;
+  --accent:       #D4E24A;
+  --accent-rgb:   212 226 74;
+
+  --label-red:    #3D2422; --label-red-fg:    #E8A89E;
+  --label-amber:  #3A2D18; --label-amber-fg:  #E8C089;
+  --label-green:  #1F3220; --label-green-fg:  #A8D4A0;
+  --label-blue:   #1E2A3E; --label-blue-fg:   #A5BEE8;
+  --label-violet: #2B2138; --label-violet-fg: #C2B0E2;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Smooth scrollbar — themed via vars so it adapts on toggle. */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-subtle); }
+
+/* Toast surface — themed via CSS vars so light/dark match the app. */
+.tf-toast {
+  --toast-bg: var(--surface);
+  --toast-fg: var(--text);
+  --toast-border: var(--border);
+}
+
+/* Utility classes */
+@layer utilities {
+  .animate-delay-100 { animation-delay: 100ms; }
+  .animate-delay-200 { animation-delay: 200ms; }
+  .animate-delay-300 { animation-delay: 300ms; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+  }
+
+  .input {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.875rem;
+    transition: border-color 150ms, box-shadow 150ms;
+  }
+  .input::placeholder { color: var(--text-subtle); }
+  .input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgb(var(--primary-rgb) / 0.18);
+  }
+  /* Edge/IE render a native eye + clear icon inside password/text inputs.
+     We ship our own Eye toggle on the login page, so hide the duplicates. */
+  .input::-ms-reveal,
+  .input::-ms-clear { display: none; }
+
+  .btn-primary {
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    background: var(--primary);
+    color: var(--primary-fg);
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: filter 150ms, transform 100ms;
+  }
+  .btn-primary:hover { filter: brightness(0.95); }
+  .btn-primary:active { transform: scale(0.97); }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .btn-secondary {
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: background-color 150ms, transform 100ms;
+  }
+  .btn-secondary:hover { background: var(--border); }
+  .btn-secondary:active { transform: scale(0.97); }
+
+  .btn-ghost {
+    padding: 0.375rem 0.75rem;
+    border-radius: 0.5rem;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    transition: background-color 150ms, color 150ms;
+  }
+  .btn-ghost:hover {
+    background: var(--surface-2);
+    color: var(--text);
+  }
+}
+
+/* Whiteboard — chalkboard surface.
+   Layers: dark slate-green base, a faint radial vignette so it doesn't read
+   as flat, then a fine-grain SVG noise overlay that mimics chalk dust. */
+.wb-chalkboard {
+  background-color: #13402a;
+  background-image:
+    radial-gradient(ellipse at center, rgba(255,255,255,0.04) 0%, rgba(0,0,0,0.18) 100%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='5'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size: 100% 100%, 240px 240px;
+  background-repeat: no-repeat, repeat;
+}

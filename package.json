@@ -1,0 +1,20 @@
+{
+  "name": "taskflow",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TaskFlow — runs the Express backend and Next.js frontend together.",
+  "scripts": {
+    "postinstall": "npm install --prefix taskflow-backend-v2 && npm install --prefix taskflow-frontend-v3",
+    "dev": "concurrently -k -n \"BACKEND,FRONTEND\" -c \"cyan.bold,magenta.bold\" \"npm run dev --prefix taskflow-backend-v2\" \"npm run dev --prefix taskflow-frontend-v3\"",
+    "dev:backend": "npm run dev --prefix taskflow-backend-v2",
+    "dev:frontend": "npm run dev --prefix taskflow-frontend-v3",
+    "build": "npm run build --prefix taskflow-frontend-v3",
+    "start": "concurrently -k -n \"BACKEND,FRONTEND\" -c \"cyan.bold,magenta.bold\" \"npm run start --prefix taskflow-backend-v2\" \"npm run start --prefix taskflow-frontend-v3\"",
+    "db:push": "npm run db:push --prefix taskflow-backend-v2",
+    "db:studio": "npm run db:studio --prefix taskflow-backend-v2",
+    "db:generate": "npm run db:generate --prefix taskflow-backend-v2"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
