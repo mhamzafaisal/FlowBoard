@@ -6,7 +6,7 @@ import ThemeToggle from '@/components/ui/ThemeToggle'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'TaskFlow — Team Task Management',
+  title: 'Relay — Team Task Management',
   description: 'Manage projects and tasks with your team.',
 }
 

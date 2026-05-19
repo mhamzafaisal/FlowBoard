@@ -1,8 +1,4 @@
-# Claude
-.claude/
-CLAUDE.md
-.mcp.json
-memory/
+
 
 # Node
 node_modules/
@@ -29,3 +25,6 @@ Thumbs.db
 .vscode/
 .idea/
 *.swp
+
+.mcp.json
+memory/

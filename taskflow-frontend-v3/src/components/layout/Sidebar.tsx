@@ -6,6 +6,7 @@ import { cn, getInitials } from '@/lib/utils'
 import {
   LayoutDashboard, FolderKanban, Users, Settings,
   LogOut, Zap, Plus, ChevronDown, MoreHorizontal, Trash2,
+  GitMerge,
 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type { Workspace } from '@/types'
@@ -92,9 +93,9 @@ export default function Sidebar({ currentWorkspaceId }: SidebarProps) {
       <div className="h-14 flex items-center px-4 border-b border-line">
         <div className="flex items-center gap-2">
           <div className="w-7 h-7 bg-primary rounded-lg flex items-center justify-center">
-            <Zap className="w-4 h-4 text-primary-fg" fill="currentColor" />
+            <GitMerge className="w-4 h-4 text-primary-fg" fill="currentColor" />
           </div>
-          <span className="font-semibold text-ink">TaskFlow</span>
+          <span className="font-semibold text-ink">Relay</span>
         </div>
       </div>
 

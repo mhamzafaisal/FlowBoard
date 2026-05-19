@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useAuth } from '@/context/AuthContext'
 import toast from 'react-hot-toast'
-import { Zap } from 'lucide-react'
+import { Zap, Hexagon, Flame, Network, GitMerge, Workflow, Layers, Diamond } from 'lucide-react'
 
 function RegisterInner() {
   const { register } = useAuth()
@@ -59,9 +59,9 @@ function RegisterInner() {
       <div className="relative w-full max-w-md animate-fade-up">
         <div className="flex items-center gap-2 mb-8 justify-center">
           <div className="w-9 h-9 bg-primary rounded-xl flex items-center justify-center">
-            <Zap className="w-5 h-5 text-primary-fg" fill="currentColor" />
+            <GitMerge className="w-5 h-5 text-primary-fg" fill="currentColor" />
           </div>
-          <span className="text-xl font-semibold text-ink">TaskFlow</span>
+          <span className="text-xl font-semibold text-ink">Relay</span>
         </div>
         <div className="card backdrop-blur p-8">
           <h1 className="text-2xl font-semibold text-ink mb-1">Create account</h1>
