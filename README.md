@@ -3,7 +3,7 @@
 A team task-management web app — Next.js + Express + Prisma + PostgreSQL.
 
 This repo is split into two packages:
-- `taskflow-backend-v2` — Express API on port **5000**
+- `taskflow-backend-v3` — Express API on port **5000**
 - `taskflow-frontend-v3` — Next.js app on port **3000**
 
 The root `package.json` ties them together so you only run **one** command.
@@ -16,7 +16,7 @@ The root `package.json` ties them together so you only run **one** command.
 # 1. Install everything (root + backend + frontend, all in one go)
 npm install
 
-# 2. Add your env file inside taskflow-backend-v2
+# 2. Add your env file inside taskflow-backend-v3
 #    (copy from .env.example if you have one, otherwise create it)
 #    Required keys: DATABASE_URL, JWT_SECRET, CLIENT_URL, RESEND_API_KEY (optional)
 
@@ -57,7 +57,7 @@ Open `http://localhost:3000` in the browser.
 ```
 .
 ├── package.json                  # ← root: runs both projects together
-├── taskflow-backend-v2/          # Express + Prisma API
+├── taskflow-backend-v3/          # Express + Prisma API
 │   ├── src/
 │   │   ├── controllers/          # auth, workspace, project, task, etc.
 │   │   ├── routes/
